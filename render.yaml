@@ -1,0 +1,16 @@
+# Render blueprint for the ReliefSwarm backend (FastAPI agent swarm).
+# Frontend is deployed separately on Vercel (see README) with
+# NEXT_PUBLIC_API_URL pointing at this service.
+services:
+  - type: web
+    name: reliefswarm-backend
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false  # set in the Render dashboard; empty = mock LLM mode
+      - key: CORS_ORIGINS
+        value: https://reliefswarm.vercel.app,http://localhost:3000

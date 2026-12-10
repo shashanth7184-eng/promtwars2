@@ -1,0 +1,21 @@
+# RESQNET AI — Supabase project config (local development)
+# Project ref is assigned when you link a cloud project: supabase link --project-ref <ref>
+project_id = "resqnet-ai"
+
+[api]
+port = 54321
+schemas = ["public", "graphql_public"]
+max_rows = 1000
+
+[db]
+port = 54322
+major_version = 15
+
+[functions.coordinate-mission]
+verify_jwt = true
+
+[functions.ai-agent]
+verify_jwt = true
+
+[functions.weather]
+verify_jwt = false
