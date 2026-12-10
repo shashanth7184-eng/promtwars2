@@ -28,7 +28,7 @@ function hazardColor(sev: number): string {
   return "#3b82f6";
 }
 
-export default function MapView({ state }: { state: State }) {
+export default function MapView({ state, horizon = 0 }: { state: State; horizon?: number }) {
   const elRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<L.Map | null>(null);
   const layerRef = useRef<L.LayerGroup | null>(null);
@@ -56,6 +56,8 @@ export default function MapView({ state }: { state: State }) {
       state.hazard_zones.map(z => [z.id, z.severity.toFixed(2), z.radius_km]),
       state.blockages.map(b => b.id),
       state.suppliers.map(s => s.online),
+      horizon,
+      (state.forecast.find(f => f.horizon_h === horizon)?.zones ?? []).map(z => [z.id, z.severity.toFixed(2)]),
     ]);
     if (sig === sigRef.current) return;
     sigRef.current = sig;
@@ -80,6 +82,17 @@ export default function MapView({ state }: { state: State }) {
       L.circle([z.center.lat, z.center.lng], {
         radius: z.radius_km * 1000, color: c, weight: 2, fillColor: c, fillOpacity: 0.22,
       }).bindPopup(`<b>${z.name}</b><br/>Severity ${z.severity.toFixed(2)} · radius ${z.radius_km} km<br/>Source: ${z.source}`).addTo(layer);
+    }
+
+    // forecast hazard zones (time-slider preview, +2h/+4h/+6h)
+    if (horizon > 0) {
+      const fc = state.forecast.find(f => f.horizon_h === horizon);
+      for (const z of fc?.zones ?? []) {
+        L.circle([z.center.lat, z.center.lng], {
+          radius: z.radius_km * 1000, color: "#c084fc", weight: 2, dashArray: "8 6",
+          fillColor: "#a855f7", fillOpacity: 0.18,
+        }).bindPopup(`<b>🔮 ${z.name}</b><br/>Predicted severity ${z.severity.toFixed(2)} · radius ${z.radius_km} km<br/>Forecast horizon +${horizon}h · source: ${z.source}`).addTo(layer);
+      }
     }
 
     // routes
@@ -120,7 +133,7 @@ export default function MapView({ state }: { state: State }) {
         .bindPopup(`<b>${v.name}</b> (${v.type}) · ${v.driver}<br/>Status: ${v.status} · Fuel ${v.fuel.toFixed(0)}% · Capacity ${v.capacity}`)
         .addTo(layer);
     }
-  }, [state]);
+  }, [state, horizon]);
 
   return <div ref={elRef} className="h-full w-full rounded-xl" role="application" aria-label="Relief operations map" />;
 }

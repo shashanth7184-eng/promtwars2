@@ -143,3 +143,16 @@ create table sitreps (
 
 -- Realtime
 alter publication supabase_realtime add table vehicles, missions, hazard_zones, alerts, agent_messages;
+
+-- Indexes for the hot query paths (dashboard snapshot, dispatch loops, feeds)
+create index if not exists idx_missions_status on missions(status);
+create index if not exists idx_missions_incident on missions(incident_id);
+create index if not exists idx_missions_vehicle on missions(vehicle_id);
+create index if not exists idx_inventory_supplier on inventory(supplier_id);
+create index if not exists idx_agent_messages_created on agent_messages(created_at desc);
+create index if not exists idx_agent_messages_type on agent_messages(type);
+create index if not exists idx_shelters_incident on shelters(incident_id);
+create index if not exists idx_vehicles_status on vehicles(status);
+create index if not exists idx_hazard_expires on hazard_zones(expires_at);
+create index if not exists idx_orders_mission on orders(mission_id);
+create index if not exists idx_blockages_active on road_blockages(active);

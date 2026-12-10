@@ -1,0 +1,16 @@
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+# BLE001/S110: broad excepts are deliberate here — every external call
+# (Gemini/Open-Meteo/OSRM) must degrade to a local fallback, never crash.
+ignore = ["BLE001", "S110"]
+
+[tool.black]
+line-length = 100
+
+[tool.mypy]
+python_version = "3.12"
+ignore_missing_imports = true
+warn_unused_ignores = false

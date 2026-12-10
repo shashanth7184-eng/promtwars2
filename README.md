@@ -1,5 +1,7 @@
 # ReliefSwarm — AI Emergency Response & Supply Coordination
 
+> **Also in this repo: [`resqnet-ai/`](resqnet-ai/README.md)** — RESQNET AI, a second complete build of the same mission (PROMPTWARS × NIAT_ANNAMACHARYA spec): vanilla JS + Vite frontend, Supabase (Postgres/Auth/RLS/Edge Functions), six specialised agents + central coordinator, 10 pages, human-approved missions with transactional stock commitment, and a zero-setup simulated demo mode. Start there for the Supabase-native build: `cd resqnet-ai && npm install && npm run dev`. The ReliefSwarm app below (Next.js + FastAPI live swarm simulator) is unchanged and independently runnable.
+
 A swarm of **7 specialised AI agents** that autonomously monitors weather, fleet, suppliers and
 road safety, then plans and executes flood-relief deliveries — visible live on a command-center
 dashboard. Built for hackathon demo: runs with **zero API keys** (deterministic mock LLM, simulated

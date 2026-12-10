@@ -5,6 +5,7 @@ All LLM outputs are validated with Pydantic; any failure degrades silently
 to the mock so the demo never breaks offline. `store.meta["llm"]` surfaces
 which mode is active for the dashboard's degraded-mode badge.
 """
+
 from __future__ import annotations
 
 import os
@@ -30,17 +31,23 @@ class LLMProvider:
         self.mode = "gemini" if self.api_key else "mock"
 
     async def _gemini_json(self, prompt: str, schema: type[BaseModel]) -> BaseModel:
-        url = (f"https://generativelanguage.googleapis.com/v1beta/models/"
-               f"{self.model}:generateContent?key={self.api_key}")
+        url = (
+            f"https://generativelanguage.googleapis.com/v1beta/models/"
+            f"{self.model}:generateContent?key={self.api_key}"
+        )
         body = {
             "contents": [{"parts": [{"text": prompt}]}],
-            "generationConfig": {"responseMimeType": "application/json", "temperature": 0.2},
+            "generationConfig": {
+                "responseMimeType": "application/json",
+                "temperature": 0.2,
+            },
         }
         async with httpx.AsyncClient(timeout=12) as client:
             r = await client.post(url, json=body)
             r.raise_for_status()
             text = r.json()["candidates"][0]["content"]["parts"][0]["text"]
         import json
+
         return schema.model_validate(json.loads(text))
 
     async def sitrep(self, facts: dict) -> SitrepOut:
@@ -50,7 +57,8 @@ class LLMProvider:
                 return await self._gemini_json(
                     "You are the Comms agent of a flood-relief swarm. From these live facts "
                     f"write a concise SITREP as JSON {{headline, summary, highlights[]}}:\n{facts}",
-                    SitrepOut)
+                    SitrepOut,
+                )
             except Exception:
                 pass  # fall through to deterministic mock
         return mock_sitrep(facts)
@@ -61,7 +69,8 @@ class LLMProvider:
                 out = await self._gemini_json(
                     "You are the ReliefSwarm Commander. Answer using only these live facts. "
                     f"Reply as JSON {{reply}}.\nQuestion: {question}\nFacts: {facts}",
-                    ChatOut)
+                    ChatOut,
+                )
                 return out.reply
             except Exception:
                 pass
@@ -71,12 +80,18 @@ class LLMProvider:
 def mock_sitrep(facts: dict) -> SitrepOut:
     k = facts["kpis"]
     w = facts["weather"]
-    low = ", ".join(facts.get("low_shelters", [])) or "no shelter below 30% on core items"
+    low = (
+        ", ".join(facts.get("low_shelters", [])) or "no shelter below 30% on core items"
+    )
     return SitrepOut(
         headline=f"Relief ops under way: {k['supplies_delivered']}/{k['supplies_needed']} units delivered",
-        summary=(f"Weather: {w['rain_mm_hr']:.0f} mm/hr rain, hazard score {w['hazard_score']:.2f} "
-                 f"({w['source']}). {k['missions_active']} missions active, "
-                 f"{k['routes_replanned']} routes re-planned, {k['unsafe_avoided']} unsafe routes avoided."),
-        highlights=[f"Lowest coverage: {low}",
-                    f"People with ≥80% needs met: {k['people_served']}/{k['population_total']}"],
+        summary=(
+            f"Weather: {w['rain_mm_hr']:.0f} mm/hr rain, hazard score {w['hazard_score']:.2f} "
+            f"({w['source']}). {k['missions_active']} missions active, "
+            f"{k['routes_replanned']} routes re-planned, {k['unsafe_avoided']} unsafe routes avoided."
+        ),
+        highlights=[
+            f"Lowest coverage: {low}",
+            f"People with ≥80% needs met: {k['people_served']}/{k['population_total']}",
+        ],
     )

@@ -58,7 +58,13 @@ export const MOCK_STATE: State = {
   ],
   alerts: [{ id: "A-1", level: "warning", message: "Riverbank flood fringe active in the south sector — southern routes being scored with extra caution.", created_at: new Date().toISOString() }],
   sitreps: [{ created_at: new Date().toISOString(), body: "Relief ops under way: 12,310/18,410 units delivered\nWeather: 6 mm/hr rain, hazard score 0.12 (simulated-model). 3 missions active.\n• Lowest coverage: Shelter 3 — Ferry Ghat Community Hall (medicine 30/140)\n• People with ≥80% needs met: 3,080/7,390" }],
-  weather: { rain_mm_hr: 6, rain_24h_mm: 38, wind_kmh: 18, hazard_score: 0.125, source: "simulated-model" },
+  forecast: [],
+  sms_log: [
+    { channel: "WhatsApp", to: "R. Das", body: "Dispatch M-8: load 580 units at Central Warehouse A → Shelter 1. ETA ~22 min, route risk 0.14.", created_at: new Date().toISOString(), sim_minutes: 12 },
+    { channel: "SMS", to: "Shelter 2 — North Bank Stadium manager", body: "✅ M-6 delivered: 550 food, 400 water by Truck T-02. Thank you — stay safe.", created_at: new Date().toISOString(), sim_minutes: 30 },
+  ],
+  crowd_reports: [],
+  weather: { rain_mm_hr: 6, rain_24h_mm: 38, wind_kmh: 18, hazard_score: 0.125, source: "simulated-model", updated_at: new Date().toISOString(), forecast_hours: [{ t: "+1h", rain_mm: 6 }, { t: "+2h", rain_mm: 5 }, { t: "+3h", rain_mm: 4 }, { t: "+4h", rain_mm: 3 }] },
   items_progress: [
     { item: "food", needed: 5350, delivered: 3780, pct: 70.7 },
     { item: "water", needed: 8100, delivered: 5320, pct: 65.7 },
@@ -67,5 +73,5 @@ export const MOCK_STATE: State = {
     { item: "hygiene", needed: 1590, delivered: 820, pct: 51.6 },
   ],
   kpis: { people_served: 3080, population_total: 7390, supplies_delivered: 12310, supplies_needed: 18410, missions_delivered: 7, missions_active: 3, avg_delivery_min: 46, routes_replanned: 0, unsafe_avoided: 0 },
-  meta: { llm: "mock", weather: "simulated", routing: "fallback", hitl: false, sim_speed: 6, sim_minutes: 52, routes_replanned: 0, unsafe_avoided: 0, pending_approval: null },
+  meta: { llm: "mock", weather: "simulated", routing: "fallback", hitl: false, sim_speed: 6, sim_minutes: 52, routes_replanned: 0, unsafe_avoided: 0, pending_approval: null, pending_details: null },
 };
