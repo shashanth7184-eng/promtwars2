@@ -22,7 +22,7 @@ export function renderSidebar(activeRoute) {
   return `
     <aside class="sidebar" id="sidebar" aria-label="Primary">
       <div class="brand">
-        <img src="/assets/logo.svg" alt="" width="38" height="38">
+        <img src="${import.meta.env.BASE_URL}assets/logo.svg" alt="" width="38" height="38">
         <div>
           <strong>RESQNET AI</strong>
           <small>Emergency Response Swarm</small>

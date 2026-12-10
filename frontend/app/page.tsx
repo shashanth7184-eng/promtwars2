@@ -17,7 +17,7 @@ import { ImpactPanel } from "@/components/ImpactPanel";
 import { MapDataTable } from "@/components/MapDataTable";
 
 const MapView = dynamic(() => import("@/components/MapView"), { ssr: false });
-const API = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
+const API = process.env.NEXT_PUBLIC_API_URL || "/api";
 
 interface ChatLine { role: "you" | "commander"; text: string }
 

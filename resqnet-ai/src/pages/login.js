@@ -10,7 +10,7 @@ export async function render(el, ctx) {
     <div class="login-shell">
       <main class="login-card" aria-labelledby="login-title">
         <div class="login-brand">
-          <img src="/assets/logo.svg" alt="" width="46" height="46">
+          <img src="${import.meta.env.BASE_URL}assets/logo.svg" alt="" width="46" height="46">
           <div>
             <strong>RESQNET AI</strong>
             <small>Autonomous Emergency Response &amp; Supply Chain Logistics Swarm</small>
