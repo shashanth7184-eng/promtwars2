@@ -8,11 +8,7 @@ import {
 import type { LatLng, Mission, State } from "@/lib/types";
 import { MOCK_STATE } from "@/lib/mock";
 
-<<<<<<< HEAD
 const API = process.env.NEXT_PUBLIC_API_URL || "/api";
-=======
-const API = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
->>>>>>> b425c983e2eec9f92d8d8260eeba25f3d1854046
 const ACTIVE = (m: Mission) => m.status !== "delivered" && m.status !== "failed";
 
 function haversineKm(a: LatLng, b: LatLng): number {
